@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10121c"><meta name="description" content="Nexo, seu agente pessoal de planejamento. Organize tarefas por prazo e prioridade.">
+  <title>ARA 225 · Nexo</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ARA 225 Nexo início"><img src="assets/logo.svg" alt=""><span><b>ARA 225</b><small>AGENTE PESSOAL</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav aria-label="Navegação principal">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">◈</span> Visão geral <span class="nav-count" id="nav-all">0</span></button>
+        <button class="nav-item" data-view="today"><span class="nav-icon">◷</span> Hoje <span class="nav-count" id="nav-today">0</span></button>
+        <button class="nav-item" data-view="upcoming"><span class="nav-icon">⌁</span> Próximas</button>
+        <button class="nav-item" data-view="done"><span class="nav-icon">✓</span> Concluídas</button>
+      </nav>
+      <div class="side-bottom"><div class="privacy"><span class="privacy-dot"></span><div><b>Seus dados ficam aqui</b><small>Salvos neste navegador</small></div></div><div class="side-credit">ARA LABS <span>·</span> <a href="https://github.com/allyxzs">@allyxzs</a></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumb-title">Visão geral</b></div><div class="top-actions"><button class="icon-button" id="export-btn" title="Exportar tarefas" aria-label="Exportar tarefas">⇩</button><label class="icon-button import-button" title="Importar tarefas" aria-label="Importar tarefas">⇧<input id="import-file" type="file" accept="application/json,.json"></label><div class="avatar">A</div></div></header>
+      <div class="content">
+        <section class="welcome"><div><div class="eyebrow"><span class="pulse"></span> NEXO ESTÁ ONLINE</div><h1>Organize o que <span>importa.</span></h1><p>Seu dia, com clareza. Um passo de cada vez.</p></div><div class="date-card"><span>HOJE</span><strong id="today-label">—</strong><small id="date-sub">—</small></div></section>
+        <section class="stats" aria-label="Resumo de tarefas"><article class="stat-card"><div class="stat-top"><span>EM ABERTO</span><span class="stat-icon violet">◈</span></div><strong id="stat-open">0</strong><small>tarefas para resolver</small></article><article class="stat-card"><div class="stat-top"><span>PARA HOJE</span><span class="stat-icon amber">◷</span></div><strong id="stat-today">0</strong><small>foco do seu dia</small></article><article class="stat-card"><div class="stat-top"><span>CONCLUÍDAS</span><span class="stat-icon green">✓</span></div><strong id="stat-done">0</strong><small>passos já realizados</small></article><article class="stat-card"><div class="stat-top"><span>PROGRESSO</span><span class="stat-icon blue">↗</span></div><strong id="stat-rate">—</strong><small>taxa de conclusão</small></article></section>
+        <section class="insight" id="insight"><div class="insight-mark">✳</div><div><b>Um momento para focar</b><p id="insight-text">Adicione uma tarefa e o Nexo sugere por onde começar.</p></div><span class="insight-tag">INSIGHT DO NEXO</span></section>
+        <section class="task-section"><div class="section-heading"><div><div class="eyebrow">SEU PLANEJAMENTO</div><h2 id="list-title">Todas as tarefas <span id="list-total">0</span></h2></div><button class="primary-button" id="new-task-btn"><span>＋</span> Nova tarefa</button></div>
+          <div class="toolbar"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar tarefas..." aria-label="Buscar tarefas"></div><div class="filters"><select id="priority-filter" aria-label="Filtrar por prioridade"><option value="all">Todas prioridades</option><option value="high">Alta prioridade</option><option value="medium">Média prioridade</option><option value="low">Baixa prioridade</option></select><select id="sort-select" aria-label="Ordenar tarefas"><option value="smart">Ordem inteligente</option><option value="date">Prazo mais próximo</option><option value="priority">Maior prioridade</option><option value="newest">Adicionadas recentemente</option></select></div></div>
+          <div class="task-list" id="task-list"></div>
+          <div class="empty-state" id="empty-state"><div class="empty-orbit">◈</div><b id="empty-title">Tudo começa com um próximo passo.</b><p id="empty-copy">Adicione uma tarefa para o Nexo ajudar você a organizar o dia.</p><button class="text-button" id="empty-add">＋ Criar primeira tarefa</button></div>
+          <div class="list-footer"><span id="footer-text">Seus dados são salvos automaticamente neste dispositivo.</span><button id="clear-done" class="text-button quiet">Limpar concluídas</button></div>
+        </section>
+        <footer class="footer">Feito para avançar com intenção <span>✳</span> <a href="https://github.com/allyxzs">ARA 225 · Nexo</a></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="task-dialog"><form id="task-form" method="dialog"><div class="dialog-top"><div><div class="eyebrow">NOVO PASSO</div><h2>O que você precisa fazer?</h2></div><button class="close-button" type="button" id="close-dialog" aria-label="Fechar">×</button></div><label class="field-label" for="task-title">Nome da tarefa</label><input id="task-title" class="field" maxlength="120" placeholder="Ex.: finalizar apresentação" required><label class="field-label" for="task-notes">Detalhes <span>opcional</span></label><textarea id="task-notes" class="field" rows="3" maxlength="300" placeholder="Um pouco mais de contexto... (opcional)"></textarea><div class="field-row"><div><label class="field-label" for="task-date">Prazo</label><input id="task-date" class="field" type="date"></div><div><label class="field-label" for="task-priority">Prioridade</label><select id="task-priority" class="field"><option value="medium">Média</option><option value="high">Alta</option><option value="low">Baixa</option></select></div></div><div class="agent-hint" id="agent-hint"><span>✳</span><span>O Nexo vai sugerir a prioridade com base no prazo e no contexto.</span></div><div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-dialog">Cancelar</button><button type="submit" class="primary-button">Adicionar tarefa <span>→</span></button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="src/app.js"></script>
+</body></html>
